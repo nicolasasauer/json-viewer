@@ -16,6 +16,12 @@ JSON files in file managers, mail apps and so on.
 
 Screenshots are taken automatically on an Android emulator by `.github/workflows/screenshots.yml`.
 
+## Download
+
+Get the APK from the [latest release](https://github.com/nicolasasauer/json-viewer/releases/latest):
+`json-viewer-<version>.apk` runs on every device, the `arm64-v8a` one is smaller and fits
+current phones and tablets.
+
 ## Features
 
 Three tabs at the top, plus split view on wide screens:
@@ -95,7 +101,9 @@ flutter build apk --release --split-per-abi
 
 GitHub Actions:
 
-- `build.yml`: analyze, tests, split APKs and an App Bundle (`.aab`) as artifacts
+- `build.yml`: analyze, tests, APKs and an App Bundle (`.aab`) as artifacts. On `main` it
+  also publishes a GitHub release `v<version>` with the APKs when that version has no
+  release yet. To release a new version, raise `version:` in `pubspec.yaml`.
 - `screenshots.yml`: starts an Android emulator, opens `tool/screenshots/sample.json` via a
   real VIEW intent and uploads screenshots (phone light/dark, editor, search, split view,
   landscape) as the `screenshots` artifact
